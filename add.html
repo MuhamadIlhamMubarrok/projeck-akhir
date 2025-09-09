@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Input</title>
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      /* Reset default browser style */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      /* Container utama */
+      .container {
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Judul */
+      .container h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      /* Form */
+      form div {
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Label */
+      form label {
+        margin-bottom: 6px;
+        font-weight: bold;
+        color: #444;
+      }
+
+      /* Input */
+      form input {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        transition: all 0.2s;
+      }
+
+      form input:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 4px rgba(0, 123, 255, 0.4);
+      }
+
+      /* Tombol */
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #007bff;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      button:hover {
+        background: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Tambah Data</h1>
+      <form id="data-form">
+        <div>
+          <label for="nama">Nama:</label>
+          <input type="text" id="nama" placeholder="Masukkan nama..." required />
+        </div>
+
+        <div>
+          <label for="asal">Asal:</label>
+          <input type="text" id="asal" placeholder="Masukkan asal..." required />
+        </div>
+
+        <div>
+          <label for="umur">Umur:</label>
+          <input type="number" id="umur" placeholder="Masukkan umur..." required />
+        </div>
+
+        <button type="submit">Simpan</button>
+      </form>
+    </div>
+
+    <script>
+      const storage = JSON.parse(localStorage.getItem("todos")) || [];
+      const form = document.getElementById("data-form");
+
+      function simpanStorage() {
+        localStorage.setItem("todos", JSON.stringify(storage));
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault(); // biar form tidak reload otomatis
+
+        const nama = document.getElementById("nama").value.trim();
+        const asal = document.getElementById("asal").value.trim();
+        const umur = document.getElementById("umur").value.trim();
+
+        if (!nama || !asal || !umur) {
+          alert("Semua field harus diisi!");
+          return;
+        }
+
+        const newData = {
+          id: Date.now(),
+          nama: nama,
+          asal: asal,
+          umur: umur,
+        };
+
+        storage.push(newData);
+        simpanStorage();
+        window.location.href = "index.html"; // balik ke halaman utama
+      });
+    </script>
+  </body>
+</html>
